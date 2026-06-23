@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>МОМЕНТ — студия событий и продакшна · праздники, спорт, фото, видео, монтаж</title>
+<meta name="description" content="МОМЕНТ — студия полного цикла: проведение праздников и спортивных мероприятий, фотосессии, профессиональная видеосъёмка и монтаж. От идеи и сценария до финального файла — под ключ." />
+<meta name="theme-color" content="#0B0B0F" />
+<meta name="author" content="Студия МОМЕНТ" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="МОМЕНТ — студия событий и продакшна" />
+<meta property="og:description" content="Праздники, спортивные события, фотосессии, съёмка и монтаж. Полный цикл — от идеи до финального файла." />
+<meta property="og:locale" content="ru_RU" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0B0F'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23FF5630'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%230B0B0F'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ============================ TOKENS ============================ */
+  :root{
+    --bg:#0B0B0F;
+    --bg-2:#101017;
+    --surface:#14141C;
+    --surface-2:#1A1A24;
+    --line:rgba(244,241,234,.10);
+    --line-strong:rgba(244,241,234,.20);
+    --ink:#F4F1EA;
+    --muted:#9A9AA8;
+    --muted-2:#8C8C9A;
+    --accent:#FF5630;        /* coral — record / festive */
+    --accent-soft:#FF7A56;
+    --lime:#E8FF59;          /* sport / energy */
+    --ice:#7FD8FF;           /* video / cool */
+    --plum:#C68BFF;          /* photo */
+    --r-sm:10px; --r-md:18px; --r-lg:28px; --r-xl:40px;
+    --maxw:1280px;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --ease-2:cubic-bezier(.65,.05,.36,1);
+    --font-display:"Unbounded",system-ui,sans-serif;
+    --font-body:"Onest",system-ui,sans-serif;
+  }
+
+  /* ============================ RESET ============================ */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    overflow-x:hidden;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  ul{list-style:none}
+  ::selection{background:var(--accent);color:#0B0B0F}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ============================ ATMOSPHERE ============================ */
+  /* film grain */
+  .grain{
+    position:fixed;inset:-50%;z-index:9000;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    opacity:.04;mix-blend-mode:overlay;animation:grain 6s steps(6) infinite;
+  }
+  @keyframes grain{
+    0%{transform:translate(0,0)} 20%{transform:translate(-4%,3%)}
+    40%{transform:translate(3%,-4%)} 60%{transform:translate(-3%,2%)}
+    80%{transform:translate(4%,-2%)} 100%{transform:translate(0,0)}
+  }
+  /* cursor light */
+  .glow{
+    position:fixed;width:560px;height:560px;border-radius:50%;z-index:0;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,86,48,.16),transparent 62%);
+    transform:translate(-50%,-50%);left:50%;top:30%;filter:blur(20px);
+    transition:opacity .5s ease;
+  }
+
+  /* ============================ LAYOUT ============================ */
+  .wrap{width:min(100% - 40px,var(--maxw));margin-inline:auto;position:relative;z-index:1}
+  section{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.6em;
+    font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,5vw,4rem)}
+  .sec-title{
+    font-family:var(--font-display);font-weight:800;line-height:.98;
+    font-size:clamp(2.1rem,6vw,4.4rem);letter-spacing:-.02em;margin-top:1rem;
+  }
+  .sec-title .accent{color:var(--accent)}
+  .sec-lead{max-width:42ch;color:var(--muted);font-size:1.05rem}
+
+  /* ============================ BUTTONS ============================ */
+  .btn{
+    display:inline-flex;align-items:center;gap:.7em;
+    padding:1.05em 1.7em;border-radius:100px;font-weight:600;font-size:.96rem;
+    transition:transform .35s var(--ease),background .35s,color .35s,box-shadow .35s;
+    will-change:transform;
+  }
+  .btn--primary{background:var(--accent);color:#0B0B0F;box-shadow:0 10px 40px -12px rgba(255,86,48,.7)}
+  .btn--primary:hover{transform:translateY(-3px);box-shadow:0 18px 50px -12px rgba(255,86,48,.9)}
+  .btn--ghost{border:1px solid var(--line-strong);color:var(--ink)}
+  .btn--ghost:hover{background:var(--ink);color:#0B0B0F;transform:translateY(-3px)}
+  .btn .arrow{transition:transform .35s var(--ease)}
+  .btn:hover .arrow{animation:advance .45s var(--ease)}
+  @keyframes advance{0%{transform:translate(0,0)}40%{transform:translate(6px,-6px)}55%{transform:translate(2px,-2px)}100%{transform:translate(4px,-4px)}}
+
+  /* ============================ HEADER ============================ */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    transition:background .4s var(--ease),box-shadow .4s,padding .4s;
+    padding:1.4rem 0;
+  }
+  header.scrolled{
+    background:rgba(11,11,15,.72);backdrop-filter:blur(16px) saturate(140%);
+    box-shadow:0 1px 0 var(--line);padding:.85rem 0;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+  .brand{display:flex;align-items:center;gap:.7em;font-family:var(--font-display);font-weight:800;font-size:1.25rem;letter-spacing:.01em}
+  .brand .dot{width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,86,48,.18);animation:pulse 2.4s var(--ease) infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(255,86,48,.18)}50%{box-shadow:0 0 0 9px rgba(255,86,48,0)}}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{font-size:.95rem;color:var(--muted);font-weight:500;position:relative;transition:color .3s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--accent);transition:width .35s var(--ease)}
+  .nav-links a:hover{color:var(--ink)} .nav-links a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:1rem}
+  .burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px}
+  .burger span{width:20px;height:2px;background:var(--ink);transition:.35s var(--ease)}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ============================ HERO ============================ */
+  .hero{min-height:100svh;display:flex;align-items:center;padding:9rem 0 4rem;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+    background:
+      radial-gradient(60% 50% at 78% 18%,rgba(255,86,48,.20),transparent 70%),
+      radial-gradient(50% 50% at 10% 90%,rgba(127,216,255,.10),transparent 70%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;width:100%}
+  .hero-tag{display:inline-flex;align-items:center;gap:.7em;padding:.5em 1em;border:1px solid var(--line);border-radius:100px;background:rgba(255,255,255,.02);font-size:.8rem;color:var(--muted);margin-bottom:1.8rem}
+  .hero-tag .live{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+  .hero h1{
+    font-family:var(--font-display);font-weight:900;letter-spacing:-.03em;line-height:.92;
+    font-size:clamp(2.9rem,8.5vw,6.4rem);
+  }
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .l2{font-size:clamp(3.4rem,9.5vw,7rem);line-height:.86;padding-bottom:.04em}
+  .hero h1 .line > span{display:block;transform:translateY(110%);animation:rise .9s var(--ease) forwards}
+  .hero h1 .l2 > span{animation-delay:.12s} .hero h1 .l3 > span{animation-delay:.24s}
+  .hero h1 .grad{
+    background:linear-gradient(100deg,var(--accent),var(--accent-soft) 55%,var(--lime));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  @keyframes rise{to{transform:translateY(0)}}
+  .hero-lead{max-width:46ch;color:var(--muted);font-size:clamp(1rem,1.4vw,1.18rem);margin:2rem 0 2.4rem;opacity:0;animation:fade .8s ease .5s forwards}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fade .8s ease .65s forwards}
+  .hero-trust{display:flex;gap:2.2rem;margin-top:3rem;flex-wrap:wrap;opacity:0;animation:fade .8s ease .85s forwards}
+  .hero-trust .num{font-family:var(--font-display);font-weight:700;font-size:1.7rem;line-height:1}
+  .hero-trust .lbl{font-size:.82rem;color:var(--muted);margin-top:.35rem}
+  @keyframes fade{to{opacity:1}}
+
+  /* hero visual — film/clapper composition */
+  .hero-visual{position:relative;height:clamp(360px,46vw,520px);opacity:0;animation:fade 1s ease .4s forwards}
+  .frame{
+    position:absolute;border-radius:var(--r-md);border:1px solid var(--line-strong);
+    background:var(--surface);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);
+  }
+  .frame .film-chrome{position:absolute;inset:0;padding:.8rem;display:flex;flex-direction:column;justify-content:space-between;font-size:.66rem;letter-spacing:.12em;color:var(--muted);font-weight:600;z-index:2}
+  .frame .rec{display:flex;align-items:center;gap:.4em;color:var(--accent)}
+  .frame .rec b{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+  .frame .ticks{display:flex;justify-content:space-between}
+  /* f1 = main monitor (letterboxed), f2 = viewfinder (accent edge) */
+  .f1{inset:0 28% 30% 0;z-index:3;border-width:2px;border-radius:var(--r-lg);box-shadow:0 40px 90px -28px rgba(0,0,0,.85);animation:float1 9s var(--ease) infinite}
+  .f1::before,.f1::after{content:"";position:absolute;left:0;right:0;height:8%;background:rgba(0,0,0,.55);z-index:1;pointer-events:none}
+  .f1::before{top:0} .f1::after{bottom:0}
+  .f2{inset:38% 0 0 34%;z-index:2;border-radius:var(--r-sm);border-color:var(--accent);animation:float2 13s var(--ease) infinite}
+  .f2 .art{filter:saturate(.75) brightness(.92)}
+  .art{position:absolute;inset:0;z-index:0}
+  @keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
+  @keyframes float3{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .chip{
+    position:absolute;z-index:5;padding:.55em .9em;border-radius:100px;
+    background:rgba(11,11,15,.82);backdrop-filter:blur(8px);border:1px solid var(--line-strong);
+    font-size:.74rem;font-weight:600;letter-spacing:.06em;display:flex;align-items:center;gap:.45em;
+    box-shadow:0 12px 30px -10px rgba(0,0,0,.7);animation:float3 16s var(--ease) infinite;
+  }
+  .chip.c1{top:6%;right:-2%;color:var(--lime);animation-delay:-2s}
+  .chip.c2{bottom:14%;left:-4%;color:var(--ice);animation-delay:-9s}
+  .chip.c3{bottom:-3%;right:18%;color:var(--accent);animation-delay:-5s}
+
+  /* gradient art presets */
+  .art--reel{background:radial-gradient(120% 120% at 20% 10%,#ff5630,transparent 55%),radial-gradient(130% 130% at 90% 90%,#c68bff,transparent 50%),#1a1320}
+  .art--sport{background:radial-gradient(120% 120% at 80% 10%,#e8ff59,transparent 50%),radial-gradient(120% 120% at 10% 90%,#1f6b3a,transparent 60%),#11160f}
+  .art--photo{background:radial-gradient(120% 120% at 15% 15%,#c68bff,transparent 55%),radial-gradient(120% 120% at 90% 80%,#7fd8ff,transparent 55%),#150f1f}
+  .art--video{background:radial-gradient(120% 120% at 80% 20%,#7fd8ff,transparent 55%),radial-gradient(120% 120% at 20% 90%,#ff5630,transparent 55%),#0d1418}
+  .art--party{background:radial-gradient(120% 120% at 20% 80%,#ff5630,transparent 55%),radial-gradient(110% 110% at 85% 15%,#ffb84d,transparent 55%),#1a120e}
+  .art--edit{background:radial-gradient(120% 120% at 50% 0%,#ff7a56,transparent 55%),radial-gradient(120% 120% at 50% 100%,#7fd8ff,transparent 55%),#15110f}
+
+  /* ============================ MARQUEE ============================ */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.5rem 0;overflow:hidden;display:flex;gap:0;white-space:nowrap;background:var(--bg-2)}
+  .marquee-track{display:flex;align-items:center;gap:2.5rem;animation:scroll 28s linear infinite;flex-shrink:0;padding-right:2.5rem}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,3vw,2rem);color:var(--ink)}
+  .marquee .sep{color:var(--accent)}
+  .marquee .out{color:transparent;-webkit-text-stroke:1px var(--line-strong)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ============================ SERVICES ============================ */
+  .pad{padding:clamp(5rem,11vw,9rem) 0}
+  .services-list{border-top:1px solid var(--line)}
+  .service{
+    --c:var(--accent);
+    display:grid;grid-template-columns:auto 1fr auto;gap:2.5rem;align-items:center;
+    padding:2.3rem 0;border-bottom:1px solid var(--line);
+    transition:background .4s var(--ease),padding .4s var(--ease);position:relative;
+  }
+  .service::before{content:"";position:absolute;left:-2rem;right:-2rem;top:0;bottom:0;background:var(--surface);opacity:0;border-radius:var(--r-md);transition:opacity .4s;z-index:-1}
+  .service:hover::before{opacity:1}
+  .service:hover{padding-inline:2rem}
+  .service .no{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--muted-2);transition:color .4s}
+  .service:hover .no{color:var(--c)}
+  .service-main{display:flex;flex-direction:column;gap:.6rem}
+  .service h3{font-family:var(--font-display);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:-.02em;line-height:1}
+  .service p{color:var(--muted);max-width:62ch;font-size:1rem}
+  .service-tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+  .service-tags span{font-size:.78rem;color:var(--muted);padding:.35em .85em;border:1px solid var(--line);border-radius:100px;transition:.35s}
+  .service:hover .service-tags span{border-color:var(--line-strong);color:var(--ink)}
+  .service .go{width:54px;height:54px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.4s var(--ease)}
+  .service:hover .go{background:var(--c);border-color:var(--c);color:#0B0B0F;transform:rotate(-45deg)}
+
+  /* ============================ STATS ============================ */
+  .stats{background:var(--bg-2);border-block:1px solid var(--line)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+  .stat{background:var(--bg-2);padding:clamp(2.2rem,5vw,3.4rem) 1.5rem;text-align:center}
+  .stat .big{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;letter-spacing:-.035em;
+    background:linear-gradient(100deg,var(--accent),var(--accent-soft) 55%,var(--lime));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .stat .big .accent{-webkit-text-fill-color:var(--accent);color:var(--accent)}
+  .stat .cap{color:var(--muted);margin-top:.7rem;font-size:.92rem}
+
+  /* ============================ PORTFOLIO ============================ */
+  .filters{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.5rem}
+  .filter{padding:.6em 1.2em;border:1px solid var(--line);border-radius:100px;font-size:.9rem;color:var(--muted);font-weight:500;transition:.35s var(--ease)}
+  .filter:hover{color:var(--ink);border-color:var(--line-strong)}
+  .filter.active{background:var(--fc,var(--ink));color:#0B0B0F;border-color:var(--fc,var(--ink))}
+  .works{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .work{
+    position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/3;
+    border:1px solid var(--line);transition:transform .5s var(--ease),border-color .4s,opacity .4s;
+    display:block;
+  }
+  .work.hide{display:none}
+  .work:hover{transform:translateY(-6px);border-color:var(--line-strong)}
+  .work .art{transition:transform .7s var(--ease)}
+  .work:hover .art{transform:scale(1.07)}
+  /* film-frame crop marks */
+  .work::before,.work::after{content:"";position:absolute;width:18px;height:18px;z-index:4;pointer-events:none;opacity:.4;transition:opacity .4s var(--ease),width .4s var(--ease),height .4s var(--ease)}
+  .work::before{top:12px;left:12px;border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+  .work::after{bottom:12px;right:12px;border-bottom:2px solid var(--ink);border-right:2px solid var(--ink)}
+  .work:hover::before,.work:hover::after{opacity:.9;width:24px;height:24px}
+  .work .overlay{position:absolute;inset:0;z-index:2;padding:1.3rem;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(11,11,15,.05),rgba(11,11,15,.65));}
+  .work .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .work .cat{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:.4em .8em;background:rgba(11,11,15,.7);border-radius:100px;backdrop-filter:blur(6px);color:var(--cc,var(--ink))}
+  .work[data-cat="party"] .cat{--cc:var(--accent)}
+  .work[data-cat="sport"] .cat{--cc:var(--lime)}
+  .work[data-cat="photo"] .cat{--cc:var(--plum)}
+  .work[data-cat="video"] .cat{--cc:var(--ice)}
+  .work .year{font-size:.74rem;color:var(--ink);opacity:.8;font-weight:600;font-family:var(--font-display)}
+  .work h3{font-family:var(--font-display);font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:-.01em}
+  .work .type{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+
+  /* ============================ PROCESS ============================ */
+  .process{background:var(--bg-2);border-block:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .step{padding:2rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);position:relative;overflow:hidden;transition:.4s var(--ease)}
+  .step:hover{transform:translateY(-5px);border-color:var(--accent)}
+  .step .stepno{font-family:var(--font-display);font-weight:800;font-size:3.2rem;color:transparent;-webkit-text-stroke:1px var(--line-strong);line-height:1;transition:.4s}
+  .step:hover .stepno{-webkit-text-stroke:1px var(--accent);color:rgba(255,86,48,.06)}
+  .step h3{font-family:var(--font-display);font-weight:700;font-size:1.2rem;margin:.8rem 0 .5rem}
+  .step p{color:var(--muted);font-size:.95rem}
+
+  /* ============================ ABOUT ============================ */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+  .about-copy h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,4.5vw,3.2rem);letter-spacing:-.02em;line-height:1.02;margin-bottom:1.4rem}
+  .about-copy p{color:var(--muted);font-size:1.05rem;margin-bottom:1.2rem;max-width:54ch}
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+  .value{padding:1.3rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+  .value .vt{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--accent)}
+  .value .vd{font-size:.86rem;color:var(--muted);margin-top:.4rem}
+  .about-visual{position:relative;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line-strong)}
+  .about-visual .label{position:absolute;left:1.4rem;bottom:1.4rem;z-index:3;font-family:var(--font-display);font-weight:700;font-size:1.1rem;background:rgba(11,11,15,.7);backdrop-filter:blur(8px);padding:.7em 1.1em;border-radius:100px}
+  .about-visual .tc{position:absolute;top:1.2rem;right:1.4rem;z-index:3;font-size:.74rem;font-weight:600;letter-spacing:.1em;color:var(--ink);opacity:.7;font-family:var(--font-display)}
+
+  /* ============================ TESTIMONIALS ============================ */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .quote{padding:2rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);display:flex;flex-direction:column;gap:1.2rem;transition:.4s var(--ease)}
+  .quote:hover{border-color:var(--line-strong);transform:translateY(-4px)}
+  .quote .mark{font-family:var(--font-display);font-weight:900;font-size:2.4rem;color:var(--accent);line-height:.5;height:1rem}
+  .quote p{color:var(--ink);font-size:1rem;flex:1}
+  .quote .who{display:flex;align-items:center;gap:.9rem}
+  .quote .av{width:42px;height:42px;border-radius:50%;flex-shrink:0;font-family:var(--font-display);font-weight:700;display:flex;align-items:center;justify-content:center;color:#0B0B0F}
+  .quote .nm{font-weight:600;font-size:.95rem} .quote .rl{font-size:.82rem;color:var(--muted)}
+  .stars{color:var(--lime);font-size:.85rem;letter-spacing:.15em}
+
+  /* ============================ CONTACT ============================ */
+  .contact{background:var(--bg-2);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem)}
+  .contact-info h2{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.02em;line-height:1;margin:1rem 0 1.4rem}
+  .contact-info > p{color:var(--muted);max-width:42ch;margin-bottom:2.2rem}
+  .contact-list{display:flex;flex-direction:column;gap:1rem}
+  .ci{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:var(--r-md);transition:.35s var(--ease);background:var(--surface)}
+  a.ci:hover{border-color:var(--accent);transform:translateX(6px)}
+  .ci .ic{width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--accent)}
+  .ci .k{font-size:.78rem;color:var(--muted)} .ci .v{font-weight:600;font-size:1rem}
+  form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.6rem,3vw,2.4rem)}
+  .field{margin-bottom:1.2rem}
+  .field label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:.5rem;font-weight:500}
+  .field input,.field select,.field textarea{
+    width:100%;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);
+    padding:.95em 1.1em;color:var(--ink);font-family:inherit;font-size:.98rem;transition:.3s;
+  }
+  .field textarea{resize:vertical;min-height:120px}
+  .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px;background:var(--bg-2)}
+  .field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--accent)}
+  .field-err{display:block;color:var(--accent);font-size:.82rem;margin-top:.35rem;min-height:1em}
+  .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23F4F1EA' stroke-width='2'%3E%3Cpath d='M2 4l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1.1em center}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  form .btn{width:100%;justify-content:center;margin-top:.4rem}
+  .form-note{font-size:.8rem;color:var(--muted-2);margin-top:1rem;text-align:center}
+  .form-success{display:none;text-align:center;padding:1rem 0}
+  .form-success.show{display:block;animation:fade .5s ease}
+  .form-success .ok{width:60px;height:60px;border-radius:50%;background:var(--lime);color:#0B0B0F;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.6rem;font-weight:700}
+
+  /* ============================ FOOTER ============================ */
+  footer{padding:clamp(3.5rem,7vw,5.5rem) 0 2.5rem;border-top:1px solid var(--line)}
+  .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3.5rem}
+  .foot-brand .brand{font-size:1.6rem;margin-bottom:1rem}
+  .foot-brand p{color:var(--muted);max-width:34ch;font-size:.95rem}
+  .foot-col h3{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin-bottom:1.1rem;font-weight:600}
+  .foot-col a{display:block;color:var(--muted);font-size:.95rem;margin-bottom:.7rem;transition:.3s;width:fit-content}
+  .foot-col a:hover{color:var(--accent);transform:translateX(3px)}
+  .foot-bot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:2rem;border-top:1px solid var(--line);color:var(--muted-2);font-size:.86rem}
+  .foot-bot .socials{display:flex;gap:1.4rem}
+  .foot-bot .socials a{transition:.3s} .foot-bot .socials a:hover{color:var(--accent)}
+  .foot-bot .socials span{color:var(--muted-2)}
+
+  /* back to top */
+  .top-btn{position:fixed;right:24px;bottom:24px;z-index:900;width:50px;height:50px;border-radius:50%;background:var(--accent);color:#0B0B0F;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 12px 30px -10px rgba(255,86,48,.7);opacity:0;transform:translateY(20px) scale(.8);transition:.4s var(--ease);pointer-events:none}
+  .top-btn.show{opacity:1;transform:none;pointer-events:auto}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal[data-d="1"]{transition-delay:.08s}
+  .reveal[data-d="2"]{transition-delay:.16s}
+  .reveal[data-d="3"]{transition-delay:.24s}
+  .reveal[data-d="4"]{transition-delay:.32s}
+
+  /* ============================ RESPONSIVE ============================ */
+  @media(max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:2.5rem}
+    .hero-visual{height:380px;max-width:520px;margin-inline:auto}
+    .works,.steps,.quotes{grid-template-columns:repeat(2,1fr)}
+    .foot-top{grid-template-columns:1fr 1fr}
+    .foot-brand{grid-column:1/-1}
+  }
+  @media(max-width:900px){
+    .nav-links,.nav-cta .btn{display:none}
+    .burger{display:flex}
+    .nav-links.mobile{
+      display:flex;position:fixed;inset:0;top:0;flex-direction:column;justify-content:center;gap:2rem;
+      background:rgba(11,11,15,.97);backdrop-filter:blur(20px);z-index:999;
+    }
+    .nav-links.mobile a{font-size:1.6rem;font-family:var(--font-display);color:var(--ink)}
+    .nav-links.mobile .m-cta{display:inline-flex}
+  }
+  @media(max-width:760px){
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .service{grid-template-columns:auto 1fr;gap:1.2rem} .service .go{display:none}
+    .service:hover{padding-inline:1rem}
+    .about-grid,.contact-grid{grid-template-columns:1fr} .about-visual{max-width:380px;margin-inline:auto}
+    .works,.steps,.quotes{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr 1fr}
+    .sec-head{align-items:flex-start}
+    .filter{min-height:44px;padding:.7em 1.3em;display:inline-flex;align-items:center}
+    .burger{width:44px;height:44px}
+  }
+  @media(max-width:430px){
+    .stats-grid,.foot-top{grid-template-columns:1fr}
+    .hero-trust{gap:1.6rem}
+    .filters{gap:.5rem;margin-bottom:1.8rem}
+    .filter{padding:.7em 1em;font-size:.88rem}
+  }
+  .m-cta{display:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .hero h1 .line > span{transform:none}
+    .reveal{opacity:1;transform:none}
+    .glow,.grain{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header id="header">
+  <nav class="nav wrap">
+    <a href="#top" class="brand" aria-label="МОМЕНТ — на главную"><span class="dot"></span>МОМЕНТ</a>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#works">Работы</a></li>
+      <li><a href="#process">Процесс</a></li>
+      <li><a href="#about">Студия</a></li>
+      <li><a href="#contact">Контакты</a></li>
+      <li><a href="#contact" class="btn btn--primary m-cta">Обсудить проект</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn--primary">Обсудить проект <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="burger" id="burger" aria-label="Меню" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="hero-tag"><span class="live"></span>Студия событий и продакшна · с 2014 года</span>
+      <h1>
+        <span class="line l1"><span>Создаём</span></span>
+        <span class="line l2"><span class="grad">моменты.</span></span>
+        <span class="line l3"><span>Снимаем навсегда.</span></span>
+      </h1>
+      <p class="hero-lead">Праздники, спортивные события, фотосессии, профессиональная съёмка и монтаж. Полный цикл под ключ — от идеи и сценария до финального файла в нужном формате.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn--primary">Рассчитать проект <span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="#works" class="btn btn--ghost"><span aria-hidden="true">▶</span> Смотреть работы</a>
+      </div>
+      <div class="hero-trust">
+        <div><div class="num"><span data-count="500">0</span>+</div><div class="lbl">проведённых событий</div></div>
+        <div><div class="num"><span data-count="12">0</span> лет</div><div class="lbl">опыта в продакшне</div></div>
+        <div><div class="num"><span data-count="95">0</span>%</div><div class="lbl">клиентов возвращаются</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="frame f1">
+        <div class="art art--reel"></div>
+        <div class="film-chrome">
+          <div class="ticks"><span class="rec"><b></b>REC</span><span>4K · 25fps</span></div>
+          <div class="ticks"><span>СЦЕНА 12</span><span>00:42:18:04</span></div>
+        </div>
+      </div>
+      <div class="frame f2">
+        <div class="art art--party"></div>
+        <div class="film-chrome">
+          <div class="ticks"><span>16:9</span><span>ISO 400</span></div>
+          <div class="ticks"><span>ПРАЗДНИК</span><span>f/1.8</span></div>
+        </div>
+      </div>
+      <span class="chip c1">✦ ПРАЗДНИКИ</span>
+      <span class="chip c2">◎ СЪЁМКА 4K</span>
+      <span class="chip c3"><b style="width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block"></b> МОНТАЖ</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>ПРАЗДНИКИ</span><span class="sep">✦</span><span class="out">СПОРТ</span><span class="sep">✦</span><span>ФОТОСЕССИИ</span><span class="sep">✦</span><span class="out">СЪЁМКА</span><span class="sep">✦</span><span>МОНТАЖ</span><span class="sep">✦</span><span class="out">ТРАНСЛЯЦИИ</span><span class="sep">✦</span>
+  </div>
+  <div class="marquee-track" aria-hidden="true">
+    <span>ПРАЗДНИКИ</span><span class="sep">✦</span><span class="out">СПОРТ</span><span class="sep">✦</span><span>ФОТОСЕССИИ</span><span class="sep">✦</span><span class="out">СЪЁМКА</span><span class="sep">✦</span><span>МОНТАЖ</span><span class="sep">✦</span><span class="out">ТРАНСЛЯЦИИ</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="pad" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Что мы делаем</span>
+        <h2 class="sec-title">Пять направлений —<br>один <span class="accent">подрядчик</span></h2>
+      </div>
+      <p class="sec-lead reveal">Берём на себя весь цикл: организацию, съёмку и постпродакшн. Никаких посредников и пересогласований между подрядчиками.</p>
+    </div>
+
+    <div class="services-list">
+      <article class="service reveal" style="--c:var(--accent)">
+        <div class="no">01</div>
+        <div class="service-main">
+          <h3>Праздники</h3>
+          <p>Свадьбы, дни рождения, корпоративы и городские события. Сценарий, режиссура, ведущий, шоу-программа, декор и техническое сопровождение под ключ.</p>
+          <div class="service-tags"><span>Сценарий и режиссура</span><span>Ведущий и артисты</span><span>Свет · звук · декор</span></div>
+        </div>
+        <div class="go" aria-hidden="true">↗</div>
+      </article>
+
+      <article class="service reveal" style="--c:var(--lime)">
+        <div class="no">02</div>
+        <div class="service-main">
+          <h3>Спортивные мероприятия</h3>
+          <p>Турниры, забеги, корпоративные спартакиады и активити. Полная организация, логистика, хронометраж, судейство, прямые трансляции и церемонии награждения.</p>
+          <div class="service-tags"><span>Организация и логистика</span><span>Хронометраж и судейство</span><span>Трансляция и репортаж</span></div>
+        </div>
+        <div class="go" aria-hidden="true">↗</div>
+      </article>
+
+      <article class="service reveal" style="--c:var(--plum)">
+        <div class="no">03</div>
+        <div class="service-main">
+          <h3>Фотосессии</h3>
+          <p>Студийные и репортажные съёмки: семейные, имиджевые, предметные и репортаж с мероприятий. Свои локации, профессиональный свет, художественная ретушь и цветокоррекция.</p>
+          <div class="service-tags"><span>Студия и локации</span><span>Профессиональный свет</span><span>Ретушь и цветокоррекция</span></div>
+        </div>
+        <div class="go" aria-hidden="true">↗</div>
+      </article>
+
+      <article class="service reveal" style="--c:var(--ice)">
+        <div class="no">04</div>
+        <div class="service-main">
+          <h3>Съёмка</h3>
+          <p>Видеопродакшн полного цикла: многокамерная съёмка, аэросъёмка с дрона, репортаж с мероприятий и рекламные ролики. Профессиональный кинопарк и операторская команда.</p>
+          <div class="service-tags"><span>Мультикамера и дрон</span><span>Репортаж и реклама</span><span>Прямые трансляции</span></div>
+        </div>
+        <div class="go" aria-hidden="true">↗</div>
+      </article>
+
+      <article class="service reveal" style="--c:var(--accent-soft)">
+        <div class="no">05</div>
+        <div class="service-main">
+          <h3>Монтаж</h3>
+          <p>Постпродакшн: монтаж, цветокоррекция, чистка и сведение звука, графика и моушн-анимация. Ролики для соцсетей, рекламы и большого экрана — в любых форматах.</p>
+          <div class="service-tags"><span>Монтаж и цветокоррекция</span><span>Графика и моушн</span><span>Звук и мастеринг</span></div>
+        </div>
+        <div class="go" aria-hidden="true">↗</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="stats" aria-label="Студия в цифрах">
+  <div class="stats-grid">
+    <div class="stat"><div class="big"><span data-count="300">0</span><span class="accent">+</span></div><div class="cap">реализованных съёмок</div></div>
+    <div class="stat"><div class="big"><span data-count="1200">0</span><span class="accent">+</span></div><div class="cap">часов отснятого материала</div></div>
+    <div class="stat"><div class="big"><span data-count="40">0</span><span class="accent">+</span></div><div class="cap">человек в команде на смене</div></div>
+    <div class="stat"><div class="big"><span data-count="98">0</span><span class="accent">%</span></div><div class="cap">проектов сдаём в срок</div></div>
+  </div>
+</section>
+
+<!-- ===================== PORTFOLIO ===================== -->
+<section class="pad" id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Избранные работы</span>
+        <h2 class="sec-title">Проекты, которые<br>хочется <span class="accent">пересматривать</span></h2>
+      </div>
+      <p class="sec-lead reveal">Подборка из событий и продакшн-проектов за последние сезоны. Фильтруйте по направлению.</p>
+    </div>
+
+    <div class="filters reveal" id="filters" role="group" aria-label="Фильтр работ по направлению">
+      <button class="filter active" data-f="all" aria-pressed="true">Все</button>
+      <button class="filter" data-f="party" aria-pressed="false" style="--fc:var(--accent)">Праздники</button>
+      <button class="filter" data-f="sport" aria-pressed="false" style="--fc:var(--lime)">Спорт</button>
+      <button class="filter" data-f="photo" aria-pressed="false" style="--fc:var(--plum)">Фото</button>
+      <button class="filter" data-f="video" aria-pressed="false" style="--fc:var(--ice)">Видео</button>
+    </div>
+    <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <div class="works" id="works-grid">
+      <a href="#contact" class="work reveal" data-cat="party" aria-label="«Золотая осень», юбилей компании — обсудить похожий проект">
+        <div class="art art--party"></div>
+        <div class="overlay">
+          <div class="top"><span class="cat">Праздник</span><span class="year">2025</span></div>
+          <div><h3>«Золотая осень»<br>юбилей компании</h3><div class="type">Сценарий · ведущий · свет · видеоотчёт</div></div>
+        </div>
+      </a>
+      <a href="#contact" class="work reveal" data-d="1" data-cat="sport" aria-label="Городской марафон «Темп» — обсудить похожий проект">
+        <div class="art art--sport"></div>
+        <div class="overlay">
+          <div class="top"><span class="cat">Спорт</span><span class="year">2025</span></div>
+          <div><h3>Городской<br>марафон «Темп»</h3><div class="type">Хронометраж · 6 камер · трансляция</div></div>
+        </div>
+      </a>
+      <a href="#contact" class="work reveal" data-d="2" data-cat="video" aria-label="Имиджевый ролик бренда — обсудить похожий проект">
+        <div class="art art--video"></div>
+        <div class="overlay">
+          <div class="top"><span class="cat">Видео</span><span class="year">2024</span></div>
+          <div><h3>Имиджевый<br>ролик бренда</h3><div class="type">Сценарий · съёмка · моушн-графика</div></div>
+        </div>
+      </a>
+      <a href="#contact" class="work reveal" data-cat="photo" aria-label="Lookbook весенней коллекции — обсудить похожий проект">
+        <div class="art art--photo"></div>
+        <div class="overlay">
+          <div class="top"><span class="cat">Фото</span><span class="year">2025</span></div>
+          <div><h3>Lookbook<br>весенней коллекции</h3><div class="type">Студия · свет · ретушь</div></div>
+        </div>
+      </a>
+      <a href="#contact" class="work reveal" data-d="1" data-cat="party" aria-label="Свадьба под открытым небом — обсудить похожий проект">
+        <div class="art art--reel"></div>
+        <div class="overlay">
+          <div class="top"><span class="cat">Праздник</span><span class="year">2024</span></div>
+          <div><h3>Свадьба<br>под открытым небом</h3><div class="type">Организация · фото · видео под ключ</div></div>
+        </div>
+      </a>
+      <a href="#contact" class="work reveal" data-d="2" data-cat="video" aria-label="Сезон Reels для ресторана — обсудить похожий проект">
+        <div class="art art--edit"></div>
+        <div class="overlay">
+          <div class="top"><span class="cat">Видео</span><span class="year">2025</span></div>
+          <div><h3>Сезон Reels<br>для ресторана</h3><div class="type">Съёмка · монтаж · 24 ролика</div></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROCESS ===================== -->
+<section class="pad process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Как мы работаем</span>
+        <h2 class="sec-title">От брифа до<br>готового <span class="accent">файла</span></h2>
+      </div>
+      <p class="sec-lead reveal">Прозрачный процесс с понятными этапами, сметой и сроками. Вы всегда знаете, что происходит на проекте.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal"><div class="stepno">01</div><h3>Бриф и знакомство</h3><p>Обсуждаем задачу, формат, референсы, бюджет и сроки. Бесплатная консультация.</p></div>
+      <div class="step reveal" data-d="1"><div class="stepno">02</div><h3>Идея и смета</h3><p>Разрабатываем концепцию, сценарий и прозрачную смету. Фиксируем результат.</p></div>
+      <div class="step reveal" data-d="2"><div class="stepno">03</div><h3>Подготовка</h3><p>Локации, команда, оборудование, тайминг и согласования. Готовим площадку.</p></div>
+      <div class="step reveal"><div class="stepno">04</div><h3>Съёмка / проведение</h3><p>Реализуем проект на площадке или в студии. Контролируем каждый этап.</p></div>
+      <div class="step reveal" data-d="1"><div class="stepno">05</div><h3>Монтаж и постобработка</h3><p>Собираем материал: монтаж, цвет, звук, графика. Согласуем правки.</p></div>
+      <div class="step reveal" data-d="2"><div class="stepno">06</div><h3>Сдача проекта</h3><p>Передаём готовый результат в нужных форматах и разрешениях. В срок.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="pad" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow">Студия</span>
+      <h2>Команда, которая<br>делает события<br>и снимает их</h2>
+      <p>МОМЕНТ — это режиссёры, операторы, организаторы и монтажёры под одной крышей. С 2014 года мы превращаем идеи в события, которые хочется пересматривать, а кадры — в материал, который остаётся надолго.</p>
+      <p>Один подрядчик ведёт проект от первого брифа до финального файла. Своё оборудование, своя команда, ответственность за результат — на нас.</p>
+      <div class="values">
+        <div class="value reveal"><div class="vt">Полный цикл</div><div class="vd">Организация, съёмка и монтаж в одной команде</div></div>
+        <div class="value reveal" data-d="1"><div class="vt">Своя техника</div><div class="vd">Кинокамеры, свет, дрон и звук — всё своё</div></div>
+        <div class="value reveal" data-d="2"><div class="vt">Сроки</div><div class="vd">Чёткий план и сдача проекта вовремя</div></div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="art art--reel" style="position:absolute;inset:0"></div>
+      <span class="tc">● REC · 00:12:48</span>
+      <span class="label">12 лет в кадре</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="pad" style="background:var(--bg-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Отзывы</span>
+        <h2 class="sec-title">Нам доверяют<br>важные <span class="accent">даты</span></h2>
+      </div>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <div class="mark" aria-hidden="true">“</div>
+        <p>Провели корпоратив на 200 человек и сняли об этом фильм. Организация без единого сбоя, а ролик мы пересматриваем до сих пор. Работаем третий год подряд.</p>
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <figcaption class="who"><span class="av" style="background:var(--accent)" aria-hidden="true">М</span><span><span class="nm">Марина Котова</span><br><span class="rl">HR-директор, IT-компания</span></span></figcaption>
+      </figure>
+      <figure class="quote reveal" data-d="1">
+        <div class="mark" aria-hidden="true">“</div>
+        <p>Делали хронометраж и трансляцию городского забега. Шесть камер, дрон, прямой эфир — всё чётко по таймингу. Партнёрам и спонсорам очень понравилось.</p>
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <figcaption class="who"><span class="av" style="background:var(--lime)" aria-hidden="true">А</span><span><span class="nm">Алексей Орлов</span><br><span class="rl">Организатор спортивных событий</span></span></figcaption>
+      </figure>
+      <figure class="quote reveal" data-d="2">
+        <div class="mark" aria-hidden="true">“</div>
+        <p>Сняли свадьбу и за месяц вели весь контент. Фото, видео, репортаж — всё в одном стиле и в срок. Спасибо за бережное отношение к нашему дню.</p>
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <figcaption class="who"><span class="av" style="background:var(--plum)" aria-hidden="true">Е</span><span><span class="nm">Екатерина и Дмитрий</span><br><span class="rl">молодожёны</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="pad contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow">Контакты</span>
+      <h2>Обсудим ваш проект</h2>
+      <p>Расскажите о задаче — предложим формат, смету и сроки. Консультация и оценка проекта бесплатны.</p>
+      <div class="contact-list">
+        <a class="ci" href="tel:+79000000000">
+          <span class="ic" aria-hidden="true">✆</span><span><span class="k">Телефон</span><br><span class="v">+7 (900) 000-00-00</span></span>
+        </a>
+        <a class="ci" href="mailto:hello@moment-studio.ru">
+          <span class="ic" aria-hidden="true">✉</span><span><span class="k">Почта</span><br><span class="v">hello@moment-studio.ru</span></span>
+        </a>
+        <a class="ci" href="https://t.me/moment_studio" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">➤</span><span><span class="k">Telegram</span><br><span class="v">@moment_studio</span></span>
+        </a>
+        <div class="ci">
+          <span class="ic" aria-hidden="true">◉</span><span><span class="k">Студия</span><br><span class="v">Москва · выезд по РФ</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <form id="lead-form" novalidate>
+        <div class="two">
+          <div class="field"><label for="name">Как вас зовут *</label><input id="name" name="name" type="text" placeholder="Имя" required aria-describedby="name-err" /><span class="field-err" id="name-err"></span></div>
+          <div class="field"><label for="phone">Телефон или Telegram *</label><input id="phone" name="phone" type="text" placeholder="+7 ··· / @ник" required aria-describedby="phone-err" /><span class="field-err" id="phone-err"></span></div>
+        </div>
+        <div class="field">
+          <label for="type">Тип проекта</label>
+          <select id="type" name="type">
+            <option>Праздник / событие</option>
+            <option>Спортивное мероприятие</option>
+            <option>Фотосессия</option>
+            <option>Видеосъёмка</option>
+            <option>Монтаж / постпродакшн</option>
+            <option>Несколько направлений</option>
+          </select>
+        </div>
+        <div class="field"><label for="msg">О проекте</label><textarea id="msg" name="msg" placeholder="Дата, место, формат, бюджет, пожелания…"></textarea></div>
+        <button type="submit" class="btn btn--primary">Отправить заявку <span class="arrow" aria-hidden="true">↗</span></button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Откроется ваш почтовый клиент с готовым письмом.</p>
+      </form>
+      <div id="form-status" class="sr-only" role="alert" aria-live="assertive"></div>
+      <div class="form-success" id="form-success" role="status" aria-live="polite">
+        <div class="ok" aria-hidden="true">✓</div>
+        <h3 id="form-success-title" tabindex="-1" style="font-family:var(--font-display);font-weight:700;margin-bottom:.5rem">Заявка готова к отправке!</h3>
+        <p style="color:var(--muted)">Мы открыли письмо в вашем почтовом клиенте. Отправьте его — и мы свяжемся с вами в течение дня.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><span class="dot"></span>МОМЕНТ</a>
+        <p>Студия событий и продакшна полного цикла. Создаём моменты — и снимаем их навсегда.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Услуги</h3>
+        <a href="#services">Праздники</a>
+        <a href="#services">Спортивные события</a>
+        <a href="#services">Фотосессии</a>
+        <a href="#services">Съёмка и монтаж</a>
+      </div>
+      <div class="foot-col">
+        <h3>Студия</h3>
+        <a href="#works">Работы</a>
+        <a href="#process">Процесс</a>
+        <a href="#about">О нас</a>
+        <a href="#contact">Контакты</a>
+      </div>
+      <div class="foot-col">
+        <h3>Связь</h3>
+        <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+        <a href="mailto:hello@moment-studio.ru">hello@moment-studio.ru</a>
+        <a href="https://t.me/moment_studio" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="year">2026</span> Студия МОМЕНТ. Все права защищены.</span>
+      <div class="socials">
+        <a href="https://t.me/moment_studio" target="_blank" rel="noopener">Telegram</a>
+        <span>VK</span>
+        <span>Instagram</span>
+        <span>YouTube</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Наверх">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- header on scroll + back-to-top ---- */
+  var header = document.getElementById("header");
+  var topBtn = document.getElementById("topBtn");
+  function onScroll(){
+    var y = window.scrollY;
+    header.classList.toggle("scrolled", y > 40);
+    topBtn.classList.toggle("show", y > 700);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+  topBtn.addEventListener("click", function(){ window.scrollTo({top:0, behavior: rm ? "auto" : "smooth"}); });
+
+  /* ---- mobile menu (with focus management) ---- */
+  var burger = document.getElementById("burger");
+  var navlinks = document.getElementById("navlinks");
+  function menuOpen(){ return navlinks.classList.contains("mobile"); }
+  function closeMenu(){
+    if(!menuOpen()) return;
+    navlinks.classList.remove("mobile"); burger.classList.remove("open");
+    burger.setAttribute("aria-expanded","false"); document.body.style.overflow="";
+    burger.focus();
+  }
+  function openMenu(){
+    navlinks.classList.add("mobile"); burger.classList.add("open");
+    burger.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden";
+    var first = navlinks.querySelector("a"); if(first) first.focus();
+  }
+  burger.addEventListener("click", function(){ menuOpen() ? closeMenu() : openMenu(); });
+  navlinks.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+  document.addEventListener("keydown", function(e){
+    if(!menuOpen()) return;
+    if(e.key === "Escape"){ closeMenu(); return; }
+    if(e.key === "Tab"){
+      var items = Array.prototype.slice.call(navlinks.querySelectorAll("a"));
+      if(!items.length) return;
+      var firstEl = items[0], lastEl = items[items.length-1];
+      if(e.shiftKey && document.activeElement === firstEl){ e.preventDefault(); lastEl.focus(); }
+      else if(!e.shiftKey && document.activeElement === lastEl){ e.preventDefault(); firstEl.focus(); }
+      else if(!navlinks.contains(document.activeElement)){ e.preventDefault(); firstEl.focus(); }
+    }
+  });
+
+  /* ---- reveal on scroll ---- */
+  var reveals = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && !rm){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:"0px 0px -8% 0px"});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- count up ---- */
+  var counters = document.querySelectorAll("[data-count]");
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"),10);
+    if(rm){ el.textContent = target.toLocaleString("ru-RU"); return; }
+    var start = null, dur = 1600;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts-start)/dur, 1);
+      var eased = 1 - Math.pow(1-p, 3);
+      el.textContent = Math.floor(eased*target).toLocaleString("ru-RU");
+      if(p<1) requestAnimationFrame(step); else el.textContent = target.toLocaleString("ru-RU");
+    }
+    requestAnimationFrame(step);
+  }
+  if("IntersectionObserver" in window){
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ animateCount(e.target); co.unobserve(e.target); } });
+    }, {threshold:.6});
+    counters.forEach(function(el){ co.observe(el); });
+  } else { counters.forEach(animateCount); }
+
+  /* ---- portfolio filter ---- */
+  var filters = document.querySelectorAll(".filter");
+  var works = document.querySelectorAll("#works-grid .work");
+  var filterStatus = document.getElementById("filter-status");
+  filters.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filters.forEach(function(b){ b.classList.remove("active"); b.setAttribute("aria-pressed","false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-f");
+      var shown = 0;
+      works.forEach(function(w){
+        var show = f==="all" || w.getAttribute("data-cat")===f;
+        w.classList.toggle("hide", !show);
+        if(show){ shown++; }
+      });
+      if(filterStatus){ filterStatus.textContent = "Показано работ: " + shown; }
+    });
+  });
+
+  /* ---- cursor glow ---- */
+  var glow = document.getElementById("glow");
+  if(!rm && window.matchMedia("(pointer:fine)").matches){
+    var gx = window.innerWidth/2, gy = window.innerHeight*0.3, tx=gx, ty=gy;
+    window.addEventListener("mousemove", function(e){ tx=e.clientX; ty=e.clientY; }, {passive:true});
+    (function loop(){ gx+=(tx-gx)*.08; gy+=(ty-gy)*.08; glow.style.left=gx+"px"; glow.style.top=gy+"px"; requestAnimationFrame(loop); })();
+  } else if(glow){ glow.style.display="none"; }
+
+  /* ---- contact form -> mailto ---- */
+  var form = document.getElementById("lead-form");
+  var success = document.getElementById("form-success");
+  var status = document.getElementById("form-status");
+  var nameEl = form.elements["name"], phoneEl = form.elements["phone"];
+  function setError(field, msg){
+    field.setAttribute("aria-invalid","true");
+    var err = document.getElementById(field.id + "-err");
+    if(err) err.textContent = msg;
+  }
+  function clearError(field){
+    field.removeAttribute("aria-invalid");
+    var err = document.getElementById(field.id + "-err");
+    if(err) err.textContent = "";
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = nameEl.value.trim();
+    var phone = phoneEl.value.trim();
+    clearError(nameEl); clearError(phoneEl);
+    if(!name || !phone){
+      var first = null;
+      if(!name){ setError(nameEl, "Укажите имя"); first = first || nameEl; }
+      if(!phone){ setError(phoneEl, "Укажите телефон или Telegram"); first = first || phoneEl; }
+      if(status) status.textContent = "Заполните обязательные поля и отправьте заявку снова.";
+      if(first) first.focus();
+      return;
+    }
+    if(status) status.textContent = "";
+    var type = form.elements["type"].value;
+    var msg = form.elements["msg"].value.trim();
+    var subject = "Заявка с сайта — " + type;
+    var body = "Имя: " + name + "\nКонтакт: " + phone + "\nНаправление: " + type + "\n\nО проекте:\n" + (msg || "—");
+    var mailto = "mailto:hello@moment-studio.ru?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    window.location.href = mailto;
+    form.style.display = "none";
+    success.classList.add("show");
+    var successTitle = document.getElementById("form-success-title");
+    if(successTitle) successTitle.focus();
+  });
+  [nameEl, phoneEl].forEach(function(f){ f.addEventListener("input", function(){ clearError(f); }); });
+
+  /* ---- year ---- */
+  var y = document.getElementById("year");
+  if(y) y.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
